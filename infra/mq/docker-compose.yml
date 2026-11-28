@@ -25,7 +25,9 @@ x-rabbitmq-node: &rabbitmq-node
     RABBITMQ_CTL_ERL_ARGS: -setcookie ${RABBITMQ_ERLANG_COOKIE:-campuslab-dev-cookie}
   networks: [rabbitmq]
   healthcheck:
-    test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+    # "ping" responde antes de que arranque el plugin de management; se
+    # espera a que el puerto 15672 (API que usa rabbitmq-init) este escuchando.
+    test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_listener", "15672"]
     interval: 10s
     timeout: 10s
     retries: 12
@@ -88,6 +90,11 @@ services:
       - ./definitions.json:/definitions.json:ro
     command:
       - -fsS
+      - --retry
+      - "10"
+      - --retry-connrefused
+      - --retry-delay
+      - "3"
       - -u
       - ${RABBITMQ_USERNAME:-admin}:${RABBITMQ_PASSWORD:-admin_dev}
       - -H
