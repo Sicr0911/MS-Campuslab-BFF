@@ -84,13 +84,18 @@ class MatrizDeRolesTest {
             "GET;    /api/audit;                       Admin Auditor",
             "GET;    /api/audit/resumen;               Admin Auditor",
             "GET;    /api/audit/reservas/1;            Admin Auditor",
+            "GET;    /api/audit/stock;                 Admin Auditor",
             "POST;   /api/audit/solicitudes;           Admin Auditor",
             "PUT;    /api/audit/solicitudes/1/respuesta; Admin Auditor",
             "GET;    /api/report/kpis;                 Admin",
             "GET;    /api/report/top-resources;        Admin",
             "GET;    /api/admin/rabbitmq/queues;       Admin",
             "DELETE; /api/admin/rabbitmq/queues/x;     Admin",
-            "GET;    /api/admin/kafka/topics;          Admin"
+            "GET;    /api/admin/kafka/topics;          Admin",
+            "POST;   /api/admin/kafka/topics;          Admin",
+            "PUT;    /api/admin/kafka/topics/x/configs; Admin",
+            "DELETE; /api/admin/kafka/topics/x;        Admin",
+            "GET;    /api/admin/kafka/consumer-groups/audit-svc; Admin"
     })
     void cadaRolDeAzureRecibeLoQueDiceSecurityConfig(String metodo, String ruta, String permitidos) {
         Set<String> rolesPermitidos = Set.of(permitidos.trim().split("\\s+"));
