@@ -57,6 +57,9 @@ public class SecurityConfig {
     @Value("${campuslab.security.azure.audience}")
     private String expectedAudience;
 
+    @Value("${campuslab.cors.allowed-origins}")
+    private List<String> allowedOrigins;
+
     private final AzureAdJwtAuthenticationConverter azureAdJwtAuthenticationConverter;
     private final RestAuthenticationEntryPoint restAuthenticationEntryPoint;
     private final RestAccessDeniedHandler restAccessDeniedHandler;
@@ -177,15 +180,20 @@ public class SecurityConfig {
     }
 
     /**
-     * Configuracion CORS para el frontend Angular local (ng serve en
-     * localhost:4200). Permite explicitamente el header "Authorization"
-     * (donde MSAL adjunta el Bearer token) y todos los metodos HTTP que usan
-     * los distintos endpoints del BFF.
+     * Configuracion CORS para el frontend Angular: ng serve en localhost:4200
+     * y el dominio publico de EC2 (campuslab.cors.allowed-origins). Aunque en
+     * EC2 el frontend llama a "/api" en su mismo dominio, el navegador envia
+     * el header Origin en POST/PUT/DELETE y, detras de Caddy + nginx, Spring
+     * ve la peticion como http (no https): la trata como cross-origin y, si
+     * ese origen no esta en la lista, responde 403 "Invalid CORS request" a
+     * toda escritura (los GET no envian Origin y por eso si funcionaban).
+     * Permite explicitamente el header "Authorization" (donde MSAL adjunta el
+     * Bearer token) y todos los metodos HTTP que usan los endpoints del BFF.
      */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:4200"));
+        configuration.setAllowedOrigins(allowedOrigins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
 

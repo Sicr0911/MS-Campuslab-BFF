@@ -63,6 +63,9 @@ services:
       REPORT_SERVICE_URL: http://ms-campuslab-report:8085
       RABBITMQ_ADMIN_SERVICE_URL: http://ms-campuslab-rabbitmq-admin:8086
       KAFKA_ADMIN_SERVICE_URL: http://ms-campuslab-kafka-admin:8087
+      # Sin el dominio publico aqui, el BFF rechaza con 403 "Invalid CORS
+      # request" todo POST/PUT/DELETE que hace el navegador desde la web.
+      CORS_ALLOWED_ORIGINS: https://${SITE_DOMAIN},http://localhost:4200
     # Solo en la maquina (para depurar con curl desde ec2-apps), no a internet.
     ports:
       - "127.0.0.1:8080:8080"
