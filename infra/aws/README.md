@@ -3,7 +3,7 @@
 ```
 Internet ──443/80──► ec2-apps: caddy (HTTPS) ─► frontend (nginx) ─► ms-campuslab-bff ─► microservicios
                                                                                      ├─5672/15672─► ec2-mq (RabbitMQ)
-                                                                                     ├─9092──────► ec2-kafka (Kafka)
+                                                                                     ├─29092-29094► ec2-kafka (3 Zookeeper + 3 brokers)
                                                                                      └─1521──────► Oracle
 ```
 
@@ -13,7 +13,7 @@ Internet ──443/80──► ec2-apps: caddy (HTTPS) ─► frontend (nginx) �
 |---|---|---|---|
 | `ec2-apps` | Caddy, frontend, BFF y 7 microservicios (Docker) | **t3.large** (8 GB), disco 30 GB | 22, **80, 443** desde `0.0.0.0/0`. Nada más. |
 | `ec2-mq` | RabbitMQ | t3.small | 5672 y 15672 **desde el SG de `ec2-apps`** |
-| `ec2-kafka` | Kafka | t3.medium | 9092 **desde el SG de `ec2-apps`** |
+| `ec2-kafka` | Kafka: 3 Zookeeper + 3 brokers ([`infra/kafka`](../kafka/README.md)) | t3.medium | 29092-29094 **desde el SG de `ec2-apps`** |
 | Oracle | Base de datos (catalog, bookings, audit, report) | — | 1521 **desde el SG de `ec2-apps`** |
 
 > **IP pública:** cambia en cada reinicio del lab. Asignar una **Elastic IP**
@@ -22,8 +22,9 @@ Internet ──443/80──► ec2-apps: caddy (HTTPS) ─► frontend (nginx) �
 > con `ec2-mq`, `ec2-kafka` y Oracle usar siempre las **IP privadas**
 > (`172.31.x.x`), que no cambian.
 
-> **Kafka:** `advertised.listeners` de `ec2-kafka` debe anunciar la **IP
-> privada** (`PLAINTEXT://172.31.x.x:9092`). Si anuncia la pública, los
+> **Kafka:** los brokers de `ec2-kafka` deben anunciar la **IP privada**
+> (`export KAFKA_EXTERNAL_HOST=172.31.x.x` antes de `docker compose up -d`
+> en `infra/kafka`, que anuncia `172.31.x.x:29092/29093/29094`). Si anuncian la pública, los
 > clientes se conectan primero bien y luego intentan la IP pública, que el
 > Security Group bloquea.
 
@@ -85,7 +86,7 @@ En `.env` (plantilla: [`.env.example`](.env.example)):
 | `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AUTH_ISSUER_URI` | App Registration de Azure AD |
 | `DB_HOST`, `DB_PORT`, `DB_SERVICE`, `DB_USERNAME`, `DB_PASSWORD` | Oracle (catalog, bookings, audit, report) |
 | `RABBITMQ_HOST`, `RABBITMQ_USERNAME`, `RABBITMQ_PASSWORD` | IP privada y credenciales de `ec2-mq` |
-| `KAFKA_BOOTSTRAP_SERVERS` | `<IP privada de ec2-kafka>:9092` |
+| `KAFKA_BOOTSTRAP_SERVERS` | `<IP privada de ec2-kafka>:29092,<IP privada>:29093,<IP privada>:29094` |
 
 Las migraciones de Flyway crean `OUTBOX_RABBIT` (bookings) y
 `SOLICITUDES_INFORMACION` (audit) al arrancar: el usuario de Oracle necesita
@@ -123,7 +124,7 @@ Si la topología de RabbitMQ no existe en el broker, importarla con
 
    ```bash
    timeout 3 bash -c "</dev/tcp/<ip-privada-ec2-mq>/5672"    && echo "RabbitMQ OK"
-   timeout 3 bash -c "</dev/tcp/<ip-privada-ec2-kafka>/9092" && echo "Kafka OK"
+   timeout 3 bash -c "</dev/tcp/<ip-privada-ec2-kafka>/29092" && echo "Kafka OK"
    cd ~/campuslab/MS-Campuslab-BFF/infra/aws && docker compose up -d
    ```
 

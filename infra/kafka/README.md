@@ -73,9 +73,19 @@ ms-campuslab-kafka-admin ── AdminClient ──► gestión de tópicos, conf
 
 ## Levantar el cluster
 
+El cluster ([`docker-compose.yml`](docker-compose.yml)) tiene:
+
+| Servicio | Cantidad | Rol |
+|---|---|---|
+| `zookeeper-1..3` | 3 nodos | Ensemble Zookeeper (`ZOOKEEPER_SERVERS`): guarda los metadatos del cluster y elige al controller. Con 3 nodos mantiene quórum (2 de 3) si cae uno. |
+| `kafka-1..3` | 3 brokers | Almacenan las particiones (3 réplicas por tópico). Se conectan a los 3 Zookeeper (`KAFKA_ZOOKEEPER_CONNECT`). |
+| `kafka-init` | 1 (se ejecuta una vez) | Crea los tópicos de la tabla de arriba ([`create-topics.sh`](create-topics.sh)). |
+
 ```bash
 cd infra/kafka
-docker compose up -d                              # Zookeeper + 3 brokers + kafka-init (tópicos)
+docker compose up -d                              # 3 Zookeeper + 3 brokers + kafka-init (tópicos)
+docker compose ps                                 # los 6 nodos en estado "healthy"
+for n in 1 2 3; do docker exec zookeeper-$n bash -c 'exec 3<>/dev/tcp/localhost/2181; echo srvr >&3; grep Mode <&3'; done   # 1 leader + 2 follower
 docker compose logs kafka-init                    # tópicos creados y su descripción
 docker compose -f docker-compose.ui.yml up -d     # Kafka-UI en http://localhost:8090 (admin / admin_dev)
 ```
