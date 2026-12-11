@@ -34,6 +34,11 @@ campuslab:
     # aplicación (App Roles). Por defecto Azure AD usa "roles".
     roles-claim: roles
 
+  # Origenes del frontend aceptados por CORS (lista separada por comas). En
+  # docker-compose se agrega https://${SITE_DOMAIN} (ver SecurityConfig).
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
   # URLs base de los microservicios de dominio hacia los que este BFF enruta
   # (ver GatewayConfig). En docker-compose se sobreescriben con el nombre del
   # servicio en la red (ej. http://ms-campuslab-catalog:8081).

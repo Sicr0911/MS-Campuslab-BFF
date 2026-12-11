@@ -1,0 +1,3 @@
+# Los scripts que corren dentro de contenedores Linux deben quedar con LF
+# aunque el repo se clone en Windows (con CRLF bash falla con "\r: command not found").
+*.sh text eol=lf
