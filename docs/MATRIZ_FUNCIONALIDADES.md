@@ -129,6 +129,20 @@ Todos los cambios de la EP3 están en la rama `ep3/entrega` de cada repositorio.
 | MS-Campuslab-BFF | [2db5135](https://github.com/Sicr0911/MS-Campuslab-BFF/commit/2db5135) | [ep3/entrega](https://github.com/Sicr0911/MS-Campuslab-BFF/tree/ep3/entrega) | [#1](https://github.com/Sicr0911/MS-Campuslab-BFF/pull/1) |
 | Front-CampusLab | [86f684d](https://github.com/TomasZamora10/Front-CampusLab/commit/86f684d) | [ep3/entrega](https://github.com/TomasZamora10/Front-CampusLab/tree/ep3/entrega) | [#1](https://github.com/TomasZamora10/Front-CampusLab/pull/1) |
 
+Los cambios de la EP5 y de la entrega final (EFT) van en estos Pull Requests hacia `main`:
+
+| Repositorio | Rama | Pull Request |
+|---|---|---|
+| MS-Campuslab-BFF (infra Kafka, RabbitMQ y Kafka-UI) | [ep5/entrega](https://github.com/Sicr0911/MS-Campuslab-BFF/tree/ep5/entrega) | [#2](https://github.com/Sicr0911/MS-Campuslab-BFF/pull/2) |
+| MS-Campuslab-Bookings | [ep5/entrega](https://github.com/Sicr0911/MS-Campuslab-Bookings/tree/ep5/entrega) | [#2](https://github.com/Sicr0911/MS-Campuslab-Bookings/pull/2) |
+| ms-campuslab-catalog | [ep5/entrega](https://github.com/TomasZamora10/ms-campuslab-catalog/tree/ep5/entrega) | [#2](https://github.com/TomasZamora10/ms-campuslab-catalog/pull/2) |
+| ms-campuslab-audit | [ep5/entrega](https://github.com/Sicr0911/ms-campuslab-audit/tree/ep5/entrega) | [#2](https://github.com/Sicr0911/ms-campuslab-audit/pull/2) |
+| ms-campuslab-report | [ep5/entrega](https://github.com/Sicr0911/ms-campuslab-report/tree/ep5/entrega) | [#2](https://github.com/Sicr0911/ms-campuslab-report/pull/2) |
+| ms-campuslab-kafka-admin | [ep5/entrega](https://github.com/Sicr0911/ms-campuslab-kafka-admin/tree/ep5/entrega) | [#2](https://github.com/Sicr0911/ms-campuslab-kafka-admin/pull/2) |
+| ms-campuslab-notify | [ep5/entrega](https://github.com/Sicr0911/ms-campuslab-notify/tree/ep5/entrega) | [#2](https://github.com/Sicr0911/ms-campuslab-notify/pull/2) |
+| ms-campuslab-rabbitmq-admin | [ep3/entrega](https://github.com/Sicr0911/ms-campuslab-rabbitmq-admin/tree/ep3/entrega) | [#2](https://github.com/Sicr0911/ms-campuslab-rabbitmq-admin/pull/2) |
+| Front-CampusLab | [ep3/entrega](https://github.com/TomasZamora10/Front-CampusLab/tree/ep3/entrega) | [#2](https://github.com/TomasZamora10/Front-CampusLab/pull/2) |
+
 ## Cómo verificar
 
 ```bash
